@@ -20,7 +20,7 @@ Give the system a name and choose the weather and outdoor sensors. You will add 
 
 | Field | What it is |
 | --- | --- |
-| **Name** |  |
+| **Name** | — |
 | **Weather entity** | Optional: used by the formula, the rain block and the AI analysis. Without it (and without a rain sensor) the rain block stays inactive |
 | **Outdoor temperature sensor** | Optional: otherwise the weather entity temperature is used |
 | **Outdoor humidity sensor** | Optional: otherwise the weather entity humidity is used |
@@ -128,7 +128,7 @@ Where to get the API key: [OpenAI](https://platform.openai.com/api-keys) · [Ant
 
 | Field | What it is |
 | --- | --- |
-| **AI service** |  |
+| **AI service** | — |
 
 *AI service* — Choices: No AI (formula only), AI Task entity of Home Assistant, OpenAI (API key), Anthropic Claude (API key), Google Gemini (API key), Ollama (local)
 

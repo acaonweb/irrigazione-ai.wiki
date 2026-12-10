@@ -20,7 +20,7 @@ Dai un nome all'impianto e scegli il meteo e i sensori esterni. Le zone le aggiu
 
 | Campo | Cos'è |
 | --- | --- |
-| **Nome** |  |
+| **Nome** | — |
 | **Entità meteo** | Facoltativa: usata dalla formula, dal blocco pioggia e dall'analisi AI. Senza meteo e senza sensore pioggia, il blocco pioggia resta inattivo |
 | **Sensore temperatura esterna** | Facoltativo: altrimenti si usa la temperatura dell'entità meteo |
 | **Sensore umidità esterna** | Facoltativo: altrimenti si usa l'umidità dell'entità meteo |
@@ -128,7 +128,7 @@ Dove ottenere la API key: [OpenAI](https://platform.openai.com/api-keys) · [Ant
 
 | Campo | Cos'è |
 | --- | --- |
-| **Servizio AI** |  |
+| **Servizio AI** | — |
 
 *Servizio AI* — Scelte: Nessuna AI (solo formula), Entità AI Task di Home Assistant, OpenAI (API key), Anthropic Claude (API key), Google Gemini (API key), Ollama (in locale)
 

@@ -8,7 +8,7 @@
 | 2. Zones | One or more zones: valve, soil sensor, flow rate, minimum and maximum duration, coefficient, volume, exposure, plants, when to water it (off, every other day, chosen days, every day), self-learning, optional flow sensor and water by liters, optional own formula; in an optional, collapsed section, several passes with the pause between them |
 | 3. Scheduling | Time and date format; start based on sunset, sunrise (with an offset in minutes, negative too) or a fixed time; in an optional, collapsed section, a second start with the "only when it's hot" threshold; zones in parallel or in sequence; safety close; close on startup; Live Activity devices; page to open; other notifications (for example Pushover); dry soil alarm threshold; rain expected, frost and wind thresholds; self-learning target; in an optional, collapsed section, pump or main valve with its delay |
 | 4. Formula | Jinja editor with a per-zone minutes preview |
-| 5. AI analysis | None, AI Task, OpenAI, Anthropic, Gemini or Ollama; behavior when the AI doesn't answer; notes for the AI (plants, pots, climate); prompt editor |
+| 5. AI analysis | None, AI Task, OpenAI, Anthropic, Gemini or Ollama; API key or address, then the model from a dropdown of the ones available to you; behavior when the AI doesn't answer; notes for the AI (plants, pots, climate); prompt editor |
 
 Everything can be changed later from **Configure** (options) and from **Add zone / Reconfigure** on each zone.
 
@@ -136,14 +136,29 @@ Where to get the API key: [OpenAI](https://platform.openai.com/api-keys) · [Ant
 
 🔑 Where to get the API key (or how to set up the service): [platform.openai.com/api-keys](https://platform.openai.com/api-keys) · [platform.claude.com/settings/keys](https://platform.claude.com/settings/keys) · [aistudio.google.com/apikey](https://aistudio.google.com/apikey) · [ollama.com/download](https://ollama.com/download) · [home-assistant.io/integrations/ai_task/](https://www.home-assistant.io/integrations/ai_task/)
 
-A small test request is sent to check the settings before saving.
+With the key, the integration fetches the list of models available to you (it's free). With AI Task, a small test request checks the settings before saving.
 
 | Field | What it is |
 | --- | --- |
 | **AI Task entity** | Created by an AI integration (OpenAI, Anthropic, Google, Ollama...) in Home Assistant |
 | **API key** | Stored in the Home Assistant configuration |
 | **Ollama address** | e.g. http://192.168.1.10:11434 |
-| **Model** | Model name as the service calls it |
+| **Model** | Pick from the list or type the name as the service calls it |
+| **If the analysis fails** | What to do if the AI does not answer or answers badly. You always get a notification |
+| **Notes for the AI** | Optional: plants, pots, local climate... e.g. 'tomatoes in 40 L pots, windy terrace' |
+| **AI prompt** | Jinja template with the instructions for the AI. Variables: data_json (all the data), zones, weather_now, rain_last_hours, forecast_next_hours, notes, language. The answer format is always added at the end. Empty it to go back to the default prompt |
+
+*If the analysis fails* — Choices: Water with the formula, Water with the formula and turn off the AI analysis, Skip the cycle
+
+### Step 7. AI model
+
+Pick the model from the list, or type its name if it isn't there (for example a model that has just come out). The recommended one is at the top.
+
+A small test request is sent to check the settings before saving.
+
+| Field | What it is |
+| --- | --- |
+| **Model** | Pick from the list or type the name as the service calls it |
 | **If the analysis fails** | What to do if the AI does not answer or answers badly. You always get a notification |
 | **Notes for the AI** | Optional: plants, pots, local climate... e.g. 'tomatoes in 40 L pots, windy terrace' |
 | **AI prompt** | Jinja template with the instructions for the AI. Variables: data_json (all the data), zones, weather_now, rain_last_hours, forecast_next_hours, notes, language. The answer format is always added at the end. Empty it to go back to the default prompt |

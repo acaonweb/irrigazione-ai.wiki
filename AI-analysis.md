@@ -5,11 +5,12 @@
 1. **Choose the service** in the *AI analysis* step:
    - **AI Task**: uses an AI integration already set up in Home Assistant (OpenAI, Google Gemini, Anthropic, Ollama…). The simplest choice if you already have one;
    - **OpenAI, Anthropic, Gemini**: you need an **API key** for the service. The wizard shows the link to the page where you create it. Make sure you copy the **secret key** (for OpenAI it starts with `sk-`, for Anthropic with `sk-ant-`, for Gemini with `AIza`) and not the key's ID. On OpenAI and Anthropic the account needs some prepaid credit (a few dollars are enough, see the FAQ on costs);
-   - **Ollama**: a model running for free on a computer on your network. Enter the address (for example `http://192.168.1.20:11434`) and the downloaded model (for example `llama3.1`).
-2. Before saving, **a test request** is sent: if something is wrong, the service's error shows up in the form.
-3. Choose **what to do if the AI doesn't answer**: water with the formula (recommended), water with the formula and turn the AI off, or skip the cycle.
-4. **Notes for the AI** (optional): anything that doesn't fit in the fields, for example "very windy terrace", "terracotta pots that dry out fast".
-5. Turn on the **AI analysis** switch (or the yellow *AI* button on the card) and press **Analyze now**: you see what it would decide right now, zone by zone, without opening the valves.
+   - **Ollama**: a model running for free on a computer on your network. Enter the address (for example `http://192.168.1.20:11434`).
+2. **Pick the model from the dropdown.** With the key (or the Ollama address) the integration fetches the list of models you can use, for free: only the ones that write text, the recommended one at the top, then the newest. For Ollama you see the models you've downloaded. If a model isn't in the list (for example one that has just come out) you can type its name; if the list can't be fetched, the field becomes a text box. With AI Task there's nothing to choose: the model is the AI Task entity's.
+3. Before saving, **a test request** is sent: if something is wrong, the service's error shows up in the form. A wrong key is caught already when fetching the list.
+4. Choose **what to do if the AI doesn't answer**: water with the formula (recommended), water with the formula and turn the AI off, or skip the cycle.
+5. **Notes for the AI** (optional): anything that doesn't fit in the fields, for example "very windy terrace", "terracotta pots that dry out fast".
+6. Turn on the **AI analysis** switch (or the yellow *AI* button on the card) and press **Analyze now**: you see what it would decide right now, zone by zone, without opening the valves.
 
 The AI is consulted **at the start of every cycle**, scheduled or started by hand, after the rain check. It isn't consulted if the manual timer is on or if you start with a fixed duration.
 

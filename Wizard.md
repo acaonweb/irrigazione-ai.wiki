@@ -8,7 +8,7 @@
 | 2. Zone | Una o più zone: valvola, sensore del terriccio, portata, durata minima e massima, coefficiente, volume, esposizione, piante, quando irrigarla (spenta, un giorno sì e uno no, giorni scelti, tutti i giorni), autoapprendimento, sensore di portata e dose a litri facoltativi, formula propria facoltativa; in una sezione facoltativa, chiusa, più passate con la pausa fra l'una e l'altra |
 | 3. Programmazione | Formato di orari e date; partenza riferita al tramonto, all'alba (con scostamento in minuti, anche negativo) o a un orario fisso; in una sezione facoltativa, chiusa, una seconda partenza con la soglia "solo se fa caldo"; zone in parallelo o in sequenza, chiusura di sicurezza, chiusura al riavvio, dispositivi per la Live Activity, pagina da aprire, altre notifiche (per esempio Pushover), soglia dell'allarme terriccio secco, soglie di pioggia prevista, gelo e vento, obiettivo dell'autoapprendimento; in una sezione facoltativa, chiusa, pompa o valvola principale con il suo ritardo |
 | 4. Formula | Editor Jinja con anteprima dei minuti per zona |
-| 5. Analisi AI | Nessuna, AI Task, OpenAI, Anthropic, Gemini od Ollama; comportamento se l'AI non risponde; note per l'AI (piante, vasi, clima); editor del prompt |
+| 5. Analisi AI | Nessuna, AI Task, OpenAI, Anthropic, Gemini od Ollama; API key o indirizzo, poi il modello da una tendina con quelli che puoi usare; comportamento se l'AI non risponde; note per l'AI (piante, vasi, clima); editor del prompt |
 
 Tutto si può cambiare dopo da **Configura** (opzioni) e da **Aggiungi zona / Riconfigura** sulle singole zone.
 
@@ -136,14 +136,29 @@ Dove ottenere la API key: [OpenAI](https://platform.openai.com/api-keys) · [Ant
 
 🔑 Dove ottenere la API key (o come preparare il servizio): [platform.openai.com/api-keys](https://platform.openai.com/api-keys) · [platform.claude.com/settings/keys](https://platform.claude.com/settings/keys) · [aistudio.google.com/apikey](https://aistudio.google.com/apikey) · [ollama.com/download](https://ollama.com/download) · [home-assistant.io/integrations/ai_task/](https://www.home-assistant.io/integrations/ai_task/)
 
-Prima di salvare viene inviata una piccola richiesta di prova per verificare i dati.
+Con la chiave l'integrazione scarica l'elenco dei modelli che puoi usare (è gratuito). Con AI Task, prima di salvare viene inviata una piccola richiesta di prova per verificare i dati.
 
 | Campo | Cos'è |
 | --- | --- |
 | **Entità AI Task** | Creata da un'integrazione AI (OpenAI, Anthropic, Google, Ollama...) in Home Assistant |
 | **API key** | Salvata nella configurazione di Home Assistant |
 | **Indirizzo di Ollama** | Per esempio http://192.168.1.10:11434 |
-| **Modello** | Nome del modello come lo chiama il servizio |
+| **Modello** | Scegli dall'elenco o scrivi il nome come lo chiama il servizio |
+| **Se l'analisi non riesce** | Cosa fare se l'AI non risponde o risponde male. In ogni caso arriva una notifica |
+| **Note per l'AI** | Facoltative: piante, vasi, clima della zona... per esempio 'pomodori in vasi da 40 L, terrazzo ventoso' |
+| **Prompt dell'AI** | Template Jinja con le istruzioni per l'AI. Variabili: data_json (tutti i dati), zones, weather_now, rain_last_hours, forecast_next_hours, notes, language. Il formato della risposta viene sempre aggiunto in fondo. Svuotalo per tornare al prompt predefinito |
+
+*Se l'analisi non riesce* — Scelte: Irriga con la formula, Irriga con la formula e spegni l'analisi AI, Salta il ciclo
+
+### Passo 7. Modello AI
+
+Scegli il modello dall'elenco, oppure scrivine il nome se non c'è (per esempio un modello appena uscito). In cima trovi quello consigliato.
+
+Prima di salvare viene inviata una piccola richiesta di prova per verificare i dati.
+
+| Campo | Cos'è |
+| --- | --- |
+| **Modello** | Scegli dall'elenco o scrivi il nome come lo chiama il servizio |
 | **Se l'analisi non riesce** | Cosa fare se l'AI non risponde o risponde male. In ogni caso arriva una notifica |
 | **Note per l'AI** | Facoltative: piante, vasi, clima della zona... per esempio 'pomodori in vasi da 40 L, terrazzo ventoso' |
 | **Prompt dell'AI** | Template Jinja con le istruzioni per l'AI. Variabili: data_json (tutti i dati), zones, weather_now, rain_last_hours, forecast_next_hours, notes, language. Il formato della risposta viene sempre aggiunto in fondo. Svuotalo per tornare al prompt predefinito |
